@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Retro Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">Web Retro Games</div>
+      <nav>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#tecnologia">Tecnologia</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="hero card">
+        <p class="kicker">ARCADE • CONSOLES • CLOUD GAMING • WEBASSEMBLY</p>
+        <h1>Plataforma massiva de clássicos e gerações modernas</h1>
+        <p>
+          Catálogo com dezenas de jogos e emuladores categorizados por geração, incluindo
+          soluções modernas para títulos pesados via streaming e virtualização.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">Explorar catálogo completo</a>
+          <a class="btn btn-ghost" href="#tecnologia">Ver stack moderna</a>
+        </div>
+      </section>
+
+      <aside class="stats card">
+        <h2>Painel rápido</h2>
+        <ul>
+          <li><strong id="countTotal">0</strong><span>itens no catálogo</span></li>
+          <li><strong id="countJogos">0</strong><span>jogos</span></li>
+          <li><strong id="countApps">0</strong><span>aplicações</span></li>
+          <li><strong id="countEmus">0</strong><span>emuladores</span></li>
+        </ul>
+      </aside>
+
+      <section id="catalogo" class="catalogo card">
+        <div class="catalogo-header">
+          <h2>Catálogo</h2>
+          <div class="controles">
+            <input type="search" id="search" placeholder="Busque por nome, descrição ou plataforma" aria-label="Buscar item" />
+            <select id="tipoFiltro" aria-label="Filtrar por tipo">
+              <option value="todos">Todos os tipos</option>
+              <option value="jogo">Jogos</option>
+              <option value="aplicacao">Aplicações</option>
+              <option value="emulador">Emuladores</option>
+            </select>
+            <select id="categoriaFiltro" aria-label="Filtrar por categoria">
+              <option value="todas">Todas as categorias</option>
+            </select>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+      </section>
+
+      <section id="tecnologia" class="help card">
+        <h2>Tecnologia para jogos modernos e pesados</h2>
+        <ul>
+          <li><strong>WebAssembly + WebGL/WebGPU:</strong> para emulação e ports web avançados.</li>
+          <li><strong>Cloud gaming (GeForce NOW, Boosteroid, Xbox Cloud, Luna):</strong> para títulos AAA sem depender do dispositivo local.</li>
+          <li><strong>Virtualização/remote desktop com GPU:</strong> para cenários avançados como RPCS3 e experimentos de PS4 Linux.</li>
+          <li><strong>Libretro frontends:</strong> integração unificada para múltiplos núcleos (SNES, GBA, PS1 etc.).</li>
+        </ul>
+        <p>
+          <strong>Importante:</strong> PS3/PS4 no navegador puro ainda depende de infraestrutura robusta (streaming/VM).
+          Por isso o catálogo inclui categorias "moderno/streaming" para cobrir esses casos realisticamente.
+        </p>
+      </section>
+    </main>
+
+    <dialog id="playerModal">
+      <article>
+        <header>
+          <h3 id="modalTitle"></h3>
+          <button id="closeModal" class="close-btn" aria-label="Fechar">×</button>
+        </header>
+        <p id="modalDescription"></p>
+
+        <div id="metaInfo" class="meta-info"></div>
+
+        <div id="emulatorControls" class="emulator-controls hidden">
+          <label for="romInput">ROM local</label>
+          <input id="romInput" type="file" accept=".smc,.sfc,.gba,.gb,.zip,.iso,.bin,.cue,application/zip" />
+          <button id="startRomBtn" type="button">Iniciar ROM</button>
+          <small id="romHint">Nenhuma ROM selecionada.</small>
+        </div>
+
+        <iframe id="modalFrame" title="Visualização"></iframe>
+        <a id="modalLink" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
+      </article>
+    </dialog>
+
+    <footer>
+      <small>Web Retro Games • catálogo expandido com foco retrô e next-gen via streaming.</small>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
